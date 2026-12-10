@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="BetPlay Arena: Plataforma educativa e informativa de consulta deportiva diseñada con principios HCI para tres perfiles de usuario.">
+  <title>BetPlay Arena | Plataforma Educativa de Consulta Deportiva</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <!-- Enlace de accesibilidad: Operable -->
+  <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
+
+  <!-- Aviso educativo permanente (Sin apuestas reales) -->
+  <div class="edu-banner" role="note" aria-label="Aviso de uso educativo">
+    <div class="container edu-banner__inner">
+      <span class="edu-badge">MODO EDUCATIVO</span>
+      <p>Plataforma académica e informativa de consulta deportiva. <strong>No permite apuestas reales, depósitos, pagos ni transacciones económicas.</strong></p>
+    </div>
+  </div>
+
+  <!-- Encabezado común y navegación SPA -->
+  <header class="site-header" role="banner">
+    <div class="container header-inner">
+      <a href="#novato" class="brand-link" id="brand-home-link" aria-label="BetPlay Arena - Ir al inicio">
+        <img src="assets/images/logo-betplay-arena.svg" alt="BetPlay Arena" class="brand-logo" width="210" height="46">
+      </a>
+
+      <!-- Botón menú móvil -->
+      <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-expanded="false" aria-controls="primary-nav" aria-label="Abrir menú de navegación">
+        <span class="hamburger-icon" aria-hidden="true"></span>
+        <span>Menú</span>
+      </button>
+
+      <!-- Navegación principal entre los 3 segmentos -->
+      <nav id="primary-nav" class="primary-nav" aria-label="Selector de interfaz por perfil de usuario">
+        <ul class="nav-list" role="tablist">
+          <li role="presentation">
+            <button type="button" class="nav-tab is-active" id="tab-novato" role="tab" aria-selected="true" aria-controls="view-novato" data-view="novato">
+              <span class="nav-icon" aria-hidden="true">🧭</span>
+              <span class="nav-text">
+                <strong>Usuario Novato</strong>
+                <small>Guía y glosario</small>
+              </span>
+            </button>
+          </li>
+          <li role="presentation">
+            <button type="button" class="nav-tab" id="tab-experto" role="tab" aria-selected="false" aria-controls="view-experto" data-view="experto">
+              <span class="nav-icon" aria-hidden="true">📊</span>
+              <span class="nav-text">
+                <strong>Usuario Experto</strong>
+                <small>Datos y gráficos</small>
+              </span>
+            </button>
+          </li>
+          <li role="presentation">
+            <button type="button" class="nav-tab" id="tab-principiante" role="tab" aria-selected="false" aria-controls="view-principiante" data-view="principiante">
+              <span class="nav-icon" aria-hidden="true">🌱</span>
+              <span class="nav-text">
+                <strong>Sin Experiencia</strong>
+                <small>Paso a paso</small>
+              </span>
+            </button>
+          </li>
+        </ul>
+      </nav>
+
+      <!-- Controles rápidos de accesibilidad -->
+      <div class="header-tools" aria-label="Herramientas de accesibilidad">
+        <button type="button" class="btn-icon" id="btn-font-toggle" title="Aumentar o restablecer tamaño de texto" aria-pressed="false">
+          <span aria-hidden="true">A+</span>
+          <span class="sr-only">Cambiar tamaño de texto</span>
+        </button>
+        <button type="button" class="btn-icon btn-icon--accent" id="btn-hci-info" title="Ver principios HCI aplicados">
+          <span aria-hidden="true">♿</span>
+          <span class="sr-only">Principios HCI aplicados</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Contenido principal -->
+  <main id="main-content" class="main-content" tabindex="-1">
+    <div class="container">
+
+      <!-- =================================================================
+           INTERFAZ 1: USUARIO NOVATO
+           ================================================================= -->
+      <section id="view-novato" class="segment-view is-active" role="tabpanel" aria-labelledby="tab-novato">
+        <!-- 1 y 2. Hero / Mensaje de bienvenida -->
+        <div class="hero-card hero-card--orange">
+          <div class="hero-card__content">
+            <span class="pill pill--light">Perfil 1 · Usuario Novato</span>
+            <h1>¡Bienvenido a BetPlay Arena!</h1>
+            <p class="hero-subtitle">Aprende conceptos deportivos sin confusiones. Explora el glosario interactivo, consulta a nuestro asistente virtual y configura alertas informativas a tu medida.</p>
+            <div class="hero-actions">
+              <a href="#novato-asistente" class="btn btn--secondary">Consultar al Asistente</a>
+              <button type="button" class="btn btn--accent" id="btn-open-responsible">🛡️ Juego Responsable</button>
+            </div>
+          </div>
+          <div class="hero-card__stats" aria-label="Resumen de aprendizaje">
+            <div class="mini-stat">
+              <span class="mini-stat__value" id="novato-terms-count">10</span>
+              <span class="mini-stat__label">Términos disponibles</span>
+            </div>
+            <div class="mini-stat">
+              <span class="mini-stat__value" id="novato-explored-count">0</span>
+              <span class="mini-stat__label">Consultados hoy</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Cuadrícula principal Novato -->
+        <div class="dashboard-grid dashboard-grid--novato">
+          <!-- 3. Asistente Virtual -->
+          <article class="card card--highlight-orange" id="novato-asistente">
+            <div class="card__header">
+              <div>
+                <h2>🤖 Asistente Virtual Deportivo</h2>
+                <p class="card__desc">Pregunta sobre cualquier término o concepto y recibe una explicación sencilla.</p>
+              </div>
+              <span class="status-dot status-dot--green">En línea</span>
+            </div>
+
+            <div class="chat-box" id="novato-chat-messages" role="log" aria-live="polite" aria-label="Conversación con el asistente virtual">
+              <!-- Mensajes generados por JS -->
+            </div>
+
+            <div class="quick-prompts" aria-label="Preguntas frecuentes sugeridas">
+              <button type="button" class="chip-btn" data-novato-prompt="¿Qué es una cuota deportiva?">¿Qué es una cuota?</button>
+              <button type="button" class="chip-btn" data-novato-prompt="¿Qué significa hándicap?">¿Qué es hándicap?</button>
+              <button type="button" class="chip-btn" data-novato-prompt="¿Qué es Over/Under?">¿Qué es Over/Under?</button>
+              <button type="button" class="chip-btn" data-novato-prompt="¿Cómo practico el juego responsable?">Juego responsable</button>
+            </div>
+
+            <form class="chat-form" id="novato-chat-form">
+              <label for="novato-chat-input" class="sr-only">Escribe tu pregunta al asistente</label>
+              <input type="text" id="novato-chat-input" class="form-input" placeholder="Ej: ¿Qué significa doble oportunidad?" required autocomplete="off">
+              <button type="submit" class="btn btn--primary">Enviar</button>
+            </form>
+          </article>
+
+          <!-- 4 y 5. Buscador de términos + Glosario interactivo -->
+          <article class="card" id="novato-glosario">
+            <div class="card__header">
+              <div>
+                <h2>📚 Buscador y Glosario Interactivo</h2>
+                <p class="card__desc">Encuentra definiciones claras con ejemplos reales del deporte.</p>
+              </div>
+              <span class="badge badge--green" id="glossary-count-badge">10 resultados</span>
+            </div>
+
+            <div class="search-controls">
+              <div class="input-group">
+                <label for="novato-search-input" class="form-label">Buscar término deportivo</label>
+                <input type="search" id="novato-search-input" class="form-input" placeholder="Escribe un término (ej. Cuota, Hándicap, Racha)...">
+              </div>
+              <div class="input-group">
+                <label for="novato-category-filter" class="form-label">Categoría</label>
+                <select id="novato-category-filter" class="form-select">
+                  <option value="todos">Todas las categorías</option>
+                  <option value="Básico">Básico</option>
+                  <option value="Estadística">Estadística</option>
+                  <option value="Mercados">Conceptos de análisis</option>
+                  <option value="Bienestar">Uso responsable</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="glossary-list" id="novato-glossary-list" aria-live="polite">
+              <!-- Tarjetas generadas por JS -->
+            </div>
+          </article>
+
+          <!-- 6. Eventos deportivos destacados -->
+          <article class="card card--full" id="novato-eventos">
+            <div class="card__header">
+              <div>
+                <h2>🏆 Eventos Deportivos Destacados</h2>
+                <p class="card__desc">Explora encuentros relevantes con guías educativas para entender qué observar en cada partido.</p>
+              </div>
+              <span class="badge badge--red">Destacados de la jornada</span>
+            </div>
+            <div class="events-grid" id="novato-events-grid">
+              <!-- Tarjetas de eventos generadas por JS -->
+            </div>
+          </article>
+
+          <!-- 7. Notificaciones configurables -->
+          <article class="card" id="novato-notificaciones">
+            <div class="card__header">
+              <div>
+                <h2>🔔 Notificaciones Configurables</h2>
+                <p class="card__desc">Elige qué avisos educativos deseas recibir.</p>
+              </div>
+            </div>
+            <form id="novato-notif-form" class="settings-list">
+              <label class="toggle-row">
+                <span>
+                  <strong>Término deportivo del día</strong>
+                  <small>Recibe una cápsula educativa cada mañana.</small>
+                </span>
+                <input type="checkbox" id="notif-term-day" checked>
+              </label>
+              <label class="toggle-row">
+                <span>
+                  <strong>Resumen de eventos destacados</strong>
+                  <small>Avisos previos a los partidos más comentados.</small>
+                </span>
+                <input type="checkbox" id="notif-events" checked>
+              </label>
+              <label class="toggle-row">
+                <span>
+                  <strong>Alertas de descanso saludable</strong>
+                  <small>Recordatorio cada 30 minutos de lectura activa.</small>
+                </span>
+                <input type="checkbox" id="notif-breaks">
+              </label>
+              <div class="form-actions">
+                <button type="submit" class="btn btn--secondary">Guardar preferencias</button>
+                <button type="button" class="btn btn--outline" id="btn-test-novato-notif">Probar aviso</button>
+              </div>
+            </form>
+          </article>
+
+          <!-- 8. Herramientas de juego responsable -->
+          <article class="card card--green-tint" id="novato-responsable">
+            <div class="card__header">
+              <div>
+                <h2>🛡️ Centro de Uso Responsable</h2>
+                <p class="card__desc">El deporte se disfruta mejor con información clara, límites sanos y cero riesgos financieros.</p>
+              </div>
+              <span class="badge badge--green">Espacio Seguro</span>
+            </div>
+            <ul class="check-list">
+              <li><strong>Finalidad informativa:</strong> BetPlay Arena es 100% educativo y no gestiona dinero real.</li>
+              <li><strong>Autoevaluación rápida:</strong> Revisa tus hábitos de consumo de información deportiva.</li>
+              <li><strong>Pausas activas:</strong> Programa recordatorios para mantener un equilibrio saludable.</li>
+            </ul>
+            <div class="form-actions">
+              <button type="button" class="btn btn--secondary" id="btn-responsible-modal-2">Abrir guía y autoevaluación</button>
+              <button type="button" class="btn btn--outline" id="btn-go-limits">Configurar límites de tiempo</button>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           INTERFAZ 2: USUARIO EXPERTO
+           ================================================================= -->
+      <section id="view-experto" class="segment-view" role="tabpanel" aria-labelledby="tab-experto" hidden>
+        <!-- Hero Experto -->
+        <div class="hero-card hero-card--orange">
+          <div class="hero-card__content">
+            <span class="pill pill--light">Perfil 2 · Usuario Experto</span>
+            <h1>Centro de Análisis y Estadísticas</h1>
+            <p class="hero-subtitle">Compara equipos cara a cara, evalúa gráficos de rendimiento histórico, filtra torneos y gestiona tus alertas de eventos clave.</p>
+          </div>
+          <div class="hero-card__stats">
+            <div class="mini-stat">
+              <span class="mini-stat__value" id="expert-fav-count">2</span>
+              <span class="mini-stat__label">Equipos favoritos</span>
+            </div>
+            <div class="mini-stat">
+              <span class="mini-stat__value" id="expert-alert-count">3</span>
+              <span class="mini-stat__label">Alertas activas</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 8. Barra de filtros para organizar la información -->
+        <section class="card filter-bar" aria-label="Filtros de datos deportivos">
+          <div class="filter-bar__grid">
+            <div class="input-group">
+              <label for="expert-sport-filter" class="form-label">Deporte</label>
+              <select id="expert-sport-filter" class="form-select">
+                <option value="todos">Todos los deportes</option>
+                <option value="Fútbol">Fútbol</option>
+                <option value="Baloncesto">Baloncesto</option>
+                <option value="Tenis">Tenis</option>
+              </select>
+            </div>
+            <div class="input-group">
+              <label for="expert-result-filter" class="form-label">Resultado histórico</label>
+              <select id="expert-result-filter" class="form-select">
+                <option value="todos">Todos</option>
+                <option value="Victoria">Solo Victorias</option>
+                <option value="Empate">Solo Empates</option>
+                <option value="Derrota">Solo Derrotas</option>
+              </select>
+            </div>
+            <div class="input-group">
+              <label for="expert-search-team" class="form-label">Buscar equipo o torneo</label>
+              <input type="search" id="expert-search-team" class="form-input" placeholder="Ej. Atlético, Liga, Celtics...">
+            </div>
+            <div class="filter-bar__actions">
+              <label class="checkbox-pill">
+                <input type="checkbox" id="expert-only-favs">
+                <span>⭐ Solo favoritos</span>
+              </label>
+              <button type="button" class="btn btn--outline" id="btn-reset-expert-filters">Limpiar filtros</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. Estadísticas deportivas (KPIs dinámicos) -->
+        <section class="kpi-grid" aria-label="Indicadores estadísticos principales">
+          <article class="kpi-card">
+            <span class="kpi-card__label">Partidos analizados</span>
+            <strong class="kpi-card__value" id="kpi-matches">0</strong>
+            <span class="kpi-card__trend kpi-card__trend--green">Según filtros activos</span>
+          </article>
+          <article class="kpi-card">
+            <span class="kpi-card__label">Promedio de anotación</span>
+            <strong class="kpi-card__value" id="kpi-avg-score">0.0</strong>
+            <span class="kpi-card__trend kpi-card__trend--orange">Goles / puntos por juego</span>
+          </article>
+          <article class="kpi-card">
+            <span class="kpi-card__label">Efectividad local</span>
+            <strong class="kpi-card__value" id="kpi-home-win">0%</strong>
+            <span class="kpi-card__trend kpi-card__trend--green">Victorias en casa</span>
+          </article>
+          <article class="kpi-card">
+            <span class="kpi-card__label">Índice de intensidad</span>
+            <strong class="kpi-card__value" id="kpi-intensity">Alto</strong>
+            <span class="kpi-card__trend kpi-card__trend--red">Últimas 6 jornadas</span>
+          </article>
+        </section>
+
+        <div class="dashboard-grid dashboard-grid--experto">
+          <!-- 1. Comparación de equipos -->
+          <article class="card card--full" id="experto-comparador">
+            <div class="card__header">
+              <div>
+                <h2>⚔️ Comparación de Equipos Cara a Cara</h2>
+                <p class="card__desc">Selecciona dos equipos para contrastar sus métricas clave y rendimiento reciente.</p>
+              </div>
+              <button type="button" class="btn btn--outline" id="btn-swap-teams">⇄ Intercambiar</button>
+            </div>
+
+            <div class="compare-selectors">
+              <div class="input-group">
+                <label for="compare-team-a" class="form-label">Equipo A (Naranja)</label>
+                <select id="compare-team-a" class="form-select"></select>
+              </div>
+              <div class="vs-badge" aria-hidden="true">VS</div>
+              <div class="input-group">
+                <label for="compare-team-b" class="form-label">Equipo B (Verde)</label>
+                <select id="compare-team-b" class="form-select"></select>
+              </div>
+            </div>
+
+            <div class="compare-bars" id="compare-metrics-container" aria-live="polite">
+              <!-- Barras comparativas generadas por JS -->
+            </div>
+          </article>
+
+          <!-- 3. Gráficos de rendimiento -->
+          <article class="card">
+            <div class="card__header">
+              <div>
+                <h2>📈 Evolución de Rendimiento (6 Jornadas)</h2>
+                <p class="card__desc">Índice de desempeño (0–100) comparando Equipo A y Equipo B.</p>
+              </div>
+            </div>
+            <div class="chart-wrapper">
+              <canvas id="chart-performance-line" width="520" height="260" role="img" aria-label="Gráfico de líneas de evolución de rendimiento"></canvas>
+            </div>
+            <div class="chart-legend" id="line-chart-legend"></div>
+          </article>
+
+          <article class="card">
+            <div class="card__header">
+              <div>
+                <h2>📊 Comparativa Estadística por Rubro</h2>
+                <p class="card__desc">Ataque, Defensa, Posesión/Control y Efectividad.</p>
+              </div>
+            </div>
+            <div class="chart-wrapper">
+              <canvas id="chart-comparison-bar" width="520" height="260" role="img" aria-label="Gráfico de barras comparativo de estadísticas"></canvas>
+            </div>
+            <div class="chart-legend" id="bar-chart-legend"></div>
+          </article>
+
+          <!-- 4. Historial de resultados -->
+          <article class="card card--full">
+            <div class="card__header">
+              <div>
+                <h2>🗓️ Historial de Resultados</h2>
+                <p class="card__desc">Consulta marcadores históricos filtrados por deporte, equipo o resultado.</p>
+              </div>
+              <span class="badge badge--green" id="history-table-count">0 registros</span>
+            </div>
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Fecha</th>
+                    <th scope="col">Deporte</th>
+                    <th scope="col">Encuentro</th>
+                    <th scope="col">Marcador</th>
+                    <th scope="col">Estado</th>
+                    <th scope="col">Acción</th>
+                  </tr>
+                </thead>
+                <tbody id="expert-history-tbody">
+                  <!-- Filas generadas por JS -->
+                </tbody>
+              </table>
+            </div>
+          </article>
+
+          <!-- 5. Información de partidos -->
+          <article class="card">
+            <div class="card__header">
+              <div>
+                <h2>🏟️ Información de Próximos Partidos</h2>
+                <p class="card__desc">Detalles técnicos y acceso directo al comparador.</p>
+              </div>
+            </div>
+            <div class="match-cards-list" id="expert-matches-list">
+              <!-- Tarjetas generadas por JS -->
+            </div>
+          </article>
+
+          <!-- 6. Equipos favoritos + 7. Notificaciones importantes -->
+          <div class="stacked-column">
+            <!-- 6. Equipos favoritos -->
+            <article class="card">
+              <div class="card__header">
+                <div>
+                  <h2>⭐ Equipos Favoritos</h2>
+                  <p class="card__desc">Marca tus clubes para acceso rápido y filtrado.</p>
+                </div>
+              </div>
+              <div class="favorites-grid" id="expert-favorites-list">
+                <!-- Generado por JS -->
+              </div>
+            </article>
+
+            <!-- 7. Notificaciones de acontecimientos importantes -->
+            <article class="card card--accent-border">
+              <div class="card__header">
+                <div>
+                  <h2>🚨 Alertas de Acontecimientos</h2>
+                  <p class="card__desc">Novedades críticas de lesiones, rachas y alineaciones.</p>
+                </div>
+                <div class="inline-actions">
+                  <button type="button" class="btn btn--sm btn--accent" id="btn-sim-alert">+ Simular alerta</button>
+                  <button type="button" class="btn btn--sm btn--outline" id="btn-read-alerts">Marcar leídas</button>
+                </div>
+              </div>
+              <ul class="alerts-list" id="expert-alerts-list" aria-live="polite">
+                <!-- Generado por JS -->
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           INTERFAZ 3: USUARIO SIN EXPERIENCIA
+           ================================================================= -->
+      <section id="view-principiante" class="segment-view" role="tabpanel" aria-labelledby="tab-principiante" hidden>
+        <!-- 1. Mensaje de bienvenida sencillo -->
+        <div class="hero-card hero-card--orange hero-card--calm">
+          <div class="hero-card__content">
+            <span class="pill pill--light">Perfil 3 · Sin Experiencia Previa</span>
+            <h1>Empieza a tu ritmo, sin complicaciones</h1>
+            <p class="hero-subtitle">Aquí no necesitas saber nada de deportes ni de términos técnicos. Te guiamos paso a paso con explicaciones claras y sin saturarte de información.</p>
+          </div>
+          <div class="hero-card__stats">
+            <div class="mini-stat">
+              <span class="mini-stat__value" id="beginner-progress-pct">25%</span>
+              <span class="mini-stat__label">Tutorial completado</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="beginner-flow">
+          <!-- 2. Tutorial paso a paso -->
+          <article class="card card--spacious" id="principiante-tutorial">
+            <div class="card__header">
+              <div>
+                <h2>👣 Tutorial Paso a Paso</h2>
+                <p class="card__desc">Avanza una lección a la vez. Cada paso toma menos de 1 minuto.</p>
+              </div>
+              <span class="badge badge--orange" id="tutorial-step-badge">Paso 1 de 4</span>
+            </div>
+
+            <div class="progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="25" id="tutorial-progress-bar">
+              <div class="progress-bar__fill" id="tutorial-progress-fill" style="width: 25%;"></div>
+            </div>
+
+            <div class="stepper-indicators" id="tutorial-stepper-dots" role="tablist" aria-label="Pasos del tutorial">
+              <!-- Botones generados por JS -->
+            </div>
+
+            <div class="tutorial-stage" id="tutorial-stage" aria-live="polite">
+              <!-- Contenido del paso actual generado por JS -->
+            </div>
+
+            <div class="tutorial-nav">
+              <button type="button" class="btn btn--outline" id="btn-tut-prev">← Paso anterior</button>
+              <button type="button" class="btn btn--secondary" id="btn-tut-next">Siguiente paso →</button>
+            </div>
+          </article>
+
+          <!-- 3. Explicación de los deportes principales -->
+          <article class="card card--spacious" id="principiante-deportes">
+            <div class="card__header">
+              <div>
+                <h2>⚽ Explicación de los Deportes Principales</h2>
+                <p class="card__desc">Elige un deporte para ver una guía breve y fácil de entender.</p>
+              </div>
+            </div>
+
+            <div class="sport-tabs" role="tablist" aria-label="Selector de deportes básicos">
+              <button type="button" class="sport-pill is-active" role="tab" aria-selected="true" data-sport-guide="futbol">⚽ Fútbol</button>
+              <button type="button" class="sport-pill" role="tab" aria-selected="false" data-sport-guide="baloncesto">🏀 Baloncesto</button>
+              <button type="button" class="sport-pill" role="tab" aria-selected="false" data-sport-guide="tenis">🎾 Tenis</button>
+            </div>
+
+            <div class="sport-guide-box" id="sport-guide-content" aria-live="polite">
+              <!-- Generado por JS -->
+            </div>
+          </article>
+
+          <!-- 4. Glosario básico -->
+          <article class="card card--spacious" id="principiante-glosario">
+            <div class="card__header">
+              <div>
+                <h2>📖 Glosario Básico (Sin Jerga)</h2>
+                <p class="card__desc">Toca cualquier tarjeta para ver su significado con un ejemplo cotidiano.</p>
+              </div>
+            </div>
+            <div class="basic-glossary-grid" id="beginner-glossary-grid">
+              <!-- Generado por JS -->
+            </div>
+          </article>
+
+          <!-- 6. Asistente de orientación + 5. Historial de consultas -->
+          <div class="dashboard-grid dashboard-grid--two-col">
+            <!-- 6. Asistente de orientación -->
+            <article class="card card--highlight-orange">
+              <div class="card__header">
+                <div>
+                  <h2>🧭 Asistente de Orientación</h2>
+                  <p class="card__desc">Elige una duda frecuente o escribe lo que necesitas entender.</p>
+                </div>
+              </div>
+
+              <div class="guide-buttons" aria-label="Opciones rápidas de orientación">
+                <button type="button" class="chip-btn" data-guide-q="¿Por dónde empiezo?">¿Por dónde empiezo?</button>
+                <button type="button" class="chip-btn" data-guide-q="¿Cómo leo un marcador?">¿Cómo leo un marcador?</button>
+                <button type="button" class="chip-btn" data-guide-q="¿Esta plataforma usa dinero real?">¿Usa dinero real?</button>
+                <button type="button" class="chip-btn" data-guide-q="¿Cuál es la diferencia entre local y visitante?">Local vs Visitante</button>
+              </div>
+
+              <div class="chat-box chat-box--compact" id="beginner-guide-chat" role="log" aria-live="polite">
+                <!-- Mensajes generados por JS -->
+              </div>
+
+              <form class="chat-form" id="beginner-guide-form">
+                <label for="beginner-guide-input" class="sr-only">Escribe tu consulta de orientación</label>
+                <input type="text" id="beginner-guide-input" class="form-input" placeholder="Escribe una pregunta sencilla..." required autocomplete="off">
+                <button type="submit" class="btn btn--primary">Preguntar</button>
+              </form>
+            </article>
+
+            <!-- 5. Historial de consultas -->
+            <article class="card">
+              <div class="card__header">
+                <div>
+                  <h2>🕒 Tu Historial de Consultas</h2>
+                  <p class="card__desc">Todo lo que exploras queda guardado aquí para repasarlo cuando quieras.</p>
+                </div>
+                <button type="button" class="btn btn--sm btn--outline" id="btn-clear-history">Limpiar</button>
+              </div>
+              <ul class="history-list" id="beginner-history-list" aria-live="polite">
+                <!-- Generado por JS -->
+              </ul>
+            </article>
+          </div>
+
+          <!-- 7. Configuración de recordatorios y límites de tiempo -->
+          <article class="card card--green-tint card--spacious" id="principiante-limites">
+            <div class="card__header">
+              <div>
+                <h2>⏱️ Recordatorios y Límites de Tiempo</h2>
+                <p class="card__desc">Define cuánto tiempo deseas consultar información hoy y activa un temporizador saludable.</p>
+              </div>
+              <span class="badge badge--green">Bienestar Digital</span>
+            </div>
+
+            <div class="limits-grid">
+              <form id="beginner-limits-form" class="limits-form">
+                <div class="input-group">
+                  <label for="limit-minutes-select" class="form-label">Límite de sesión educativa</label>
+                  <select id="limit-minutes-select" class="form-select">
+                    <option value="15">15 minutos (Recomendado inicial)</option>
+                    <option value="30" selected>30 minutos (Estándar)</option>
+                    <option value="45">45 minutos (Exploración amplia)</option>
+                    <option value="60">60 minutos (Máximo sugerido)</option>
+                  </select>
+                </div>
+                <div class="input-group">
+                  <label for="reminder-freq-select" class="form-label">Recordatorio de pausa visual</label>
+                  <select id="reminder-freq-select" class="form-select">
+                    <option value="10">Cada 10 minutos</option>
+                    <option value="15" selected>Cada 15 minutos</option>
+                    <option value="20">Cada 20 minutos</option>
+                  </select>
+                </div>
+                <button type="submit" class="btn btn--secondary">Guardar configuración</button>
+              </form>
+
+              <div class="timer-panel" aria-label="Temporizador de sesión">
+                <span class="timer-panel__label">Tiempo restante de tu sesión</span>
+                <div class="timer-display" id="session-timer-display" aria-live="off">30:00</div>
+                <p class="timer-panel__status" id="session-timer-status">Listo para iniciar</p>
+                <div class="timer-actions">
+                  <button type="button" class="btn btn--primary" id="btn-timer-start">▶ Iniciar</button>
+                  <button type="button" class="btn btn--outline" id="btn-timer-pause">⏸ Pausar</button>
+                  <button type="button" class="btn btn--accent" id="btn-timer-reset">↺ Reiniciar</button>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Pie de página -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="container footer-inner">
+      <div>
+        <strong>BetPlay Arena</strong> — Prototipo Académico UX/UI &amp; HCI
+        <p class="footer-note">Regla cromática 60% Naranja · 30% Verde · 10% Rojo · 100% Educativo (Sin dinero real).</p>
+      </div>
+      <div class="footer-links">
+        <button type="button" class="link-btn" data-footer-view="novato">Ir a Novato</button>
+        <button type="button" class="link-btn" data-footer-view="experto">Ir a Experto</button>
+        <button type="button" class="link-btn" data-footer-view="principiante">Ir a Sin Experiencia</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal reutilizable (Juego Responsable / Detalle de Partido / Principios HCI) -->
+  <div class="modal-backdrop" id="app-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 id="modal-title">Título del modal</h2>
+        <button type="button" class="modal-close" id="modal-close-btn" aria-label="Cerrar ventana">✕</button>
+      </div>
+      <div class="modal-body" id="modal-body">
+        <!-- Contenido dinámico -->
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn--primary" id="modal-ok-btn">Entendido</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Contenedor de notificaciones Toast (Retroalimentación HCI) -->
+  <div class="toast-container" id="toast-container" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
